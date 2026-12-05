@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`f5f0a35`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/f5f0a351fc58fcd9e3ed8e1e1fd0ea30304766c5)
+> Generated from the Python docstrings and JSDoc comments at commit [`3c52c47`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/3c52c477a246e9694cd71d8b84dcae3b49100f66)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
