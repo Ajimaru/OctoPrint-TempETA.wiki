@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`bf1eb67`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/bf1eb675fbd58f59fba705e2d24ff66dd8f086ff)
+> Generated from the Python docstrings and JSDoc comments at commit [`1329cdf`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/1329cdfd402a8c7fccc9237db6699a40e507f556)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -847,7 +847,7 @@ View model behind the navbar, sidebar, tab and settings of Temperature ETA.
 - `parameters` (Array): Injected settings, printer state, printer profiles and login state view models.
 
 <details>
-<summary>Members (115)</summary>
+<summary>Members (116)</summary>
 
 **`_gettext(msgid)`**
 
@@ -1229,6 +1229,20 @@ Decide whether a heater is still heating; idle covers no target and at or above 
 - `targetC` (number): Target in °C.
 
 **Returns (boolean):** True while heating.
+
+**`_isCooldownGoalReached(actualC, goalC, mode)`**
+
+Decide whether a heater that is off has cooled down to its goal. Uses the same
+limits as the backend: in threshold mode the hysteresis is added to the goal,
+in ambient mode the goal already contains it.
+
+**Parameters**
+
+- `actualC` (number): Measured temperature in °C.
+- `goalC` (?number): Cool-down goal in °C.
+- `mode` (?string): `threshold` or `ambient`.
+
+**Returns (boolean):** True once the goal is reached.
 
 **`_displayTemp(tempC)`**
 
