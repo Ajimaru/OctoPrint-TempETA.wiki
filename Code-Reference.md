@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`5fea9ea`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/5fea9ea60e8c3dc0cf7475c72e0fd93366ebcc0b)
+> Generated from the Python docstrings and JSDoc comments at commit [`705e6d1`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/705e6d1633cccf3b80704cd9c1253d771abb739f)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -170,7 +170,7 @@ Subscribed here: OctoPrint-MQTT connects later and subscribes then.
 
 Mark the instance offline on the broker.
 
-**`get_sorting_key(context: Optional[str]=None) -> Optional[int]`**
+**`get_sorting_key(context: str | None=None) -> int | None`**
 
 Shut down before OctoPrint-MQTT disconnects, so offline still goes out.
 
@@ -216,7 +216,7 @@ Return the default settings for the plugin.
 
 Return the settings format version for migration handling.
 
-**`on_settings_migrate(target: int, current: Optional[int]) -> None`**
+**`on_settings_migrate(target: int, current: int | None) -> None`**
 
 Migrate stored plugin settings to the current format.
 
@@ -308,7 +308,7 @@ making them easy to test and maintain.
 <details>
 <summary>Functions (4)</summary>
 
-**`calculate_linear_eta(history: deque, target: float, window_seconds: float=10.0) -> Optional[float]`**
+**`calculate_linear_eta(history: deque, target: float, window_seconds: float=10.0) -> float | None`**
 
 Calculate ETA assuming constant heating rate.
 
@@ -323,7 +323,7 @@ within the recent time window and extrapolates linearly to the target.
 
 **Returns:** Estimated seconds to target, or None if insufficient data or the heater is not heating within the window
 
-**`calculate_exponential_eta(history: deque, target: float, window_seconds: float=30.0) -> Optional[float]`**
+**`calculate_exponential_eta(history: deque, target: float, window_seconds: float=30.0) -> float | None`**
 
 Calculate ETA accounting for thermal asymptotic behavior.
 
@@ -338,7 +338,7 @@ Falls back to linear estimation when insufficient data or poor fit.
 
 **Returns:** Estimated seconds to target, or None if insufficient data
 
-**`calculate_cooldown_linear_eta(cooldown_history: deque, goal_c: float, window_seconds: float=60.0) -> Optional[float]`**
+**`calculate_cooldown_linear_eta(cooldown_history: deque, goal_c: float, window_seconds: float=60.0) -> float | None`**
 
 Linear cooldown ETA from recent slope.
 
@@ -354,7 +354,7 @@ result is capped at 24 hours.
 
 **Returns:** Estimated seconds to goal, or None if insufficient data or the heater is not cooling within the window
 
-**`calculate_cooldown_exponential_eta(cooldown_history: deque, ambient_c: float, goal_c: float, window_seconds: float=60.0) -> Optional[float]`**
+**`calculate_cooldown_exponential_eta(cooldown_history: deque, ambient_c: float, goal_c: float, window_seconds: float=60.0) -> float | None`**
 
 Exponential cooldown ETA (Newton's law of cooling).
 
@@ -395,7 +395,7 @@ Initialize the publisher.
 - `clock`: Monotonic clock, replaceable in tests
 - `core_options`: Extra arguments for the shared core (tests)
 
-**`initialize(plugin_manager: Any, lwt: Optional[str]=None, heaters: Optional[Callable[[], list[str]]]=None) -> None`**
+**`initialize(plugin_manager: Any, lwt: str | None=None, heaters: Callable[[], list[str]] | None=None) -> None`**
 
 Take the OctoPrint-MQTT helpers and subscribe.
 
@@ -446,7 +446,7 @@ Config topic to JSON payload per entity; empty while discovery is off.
 
 Keep the broker in step; after a reconnect send the last ETAs again.
 
-**`publish_eta_update(heater: str, eta: Optional[float], eta_kind: Optional[str], target: Optional[float], actual: Optional[float], cooldown_target: Optional[float]=None) -> None`**
+**`publish_eta_update(heater: str, eta: float | None, eta_kind: str | None, target: float | None, actual: float | None, cooldown_target: float | None=None) -> None`**
 
 Publish ETA update for a heater.
 
