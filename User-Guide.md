@@ -10,7 +10,7 @@ The interface follows OctoPrint's language setting; English and German are inclu
 
 ## Where the countdowns appear
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/1329cdfd402a8c7fccc9237db6699a40e507f556/assets/img/sidebar.png" width="300" alt="Sidebar with countdowns and progress bars for tool and bed">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/cb75a93288242ae9d45bb80694aef082d5583b35/assets/img/sidebar.png" width="300" alt="Sidebar with countdowns and progress bars for tool and bed">
 
 - **Sidebar:** one row per heater with countdown, current and target temperature and a
   progress bar.
@@ -23,17 +23,17 @@ Each placement can be switched off. Heaters are added as OctoPrint reports them:
 
 ## Heating
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/1329cdfd402a8c7fccc9237db6699a40e507f556/assets/img/heating.png" width="560" alt="Tab with a heating countdown for the hotend">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/cb75a93288242ae9d45bb80694aef082d5583b35/assets/img/heating.png" width="560" alt="Tab with a heating countdown for the hotend">
 
 When a heater has a target and is at least the **heating threshold** below it, the countdown
 starts. It disappears when the target is reached (optionally with a sound or a toast). The
 countdown colour reflects the remaining time or the state, depending on the colour mode.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/1329cdfd402a8c7fccc9237db6699a40e507f556/assets/img/history.png" width="560" alt="Historical graph with measured and target temperature">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/cb75a93288242ae9d45bb80694aef082d5583b35/assets/img/history.png" width="560" alt="Historical graph with measured and target temperature">
 
 ## Cooling down
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/1329cdfd402a8c7fccc9237db6699a40e507f556/assets/img/cooling.png" width="560" alt="Tab with a cool-down countdown">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/cb75a93288242ae9d45bb80694aef082d5583b35/assets/img/cooling.png" width="560" alt="Tab with a cool-down countdown">
 
 When a heater's target is set to 0 after it was hot, a cool-down countdown starts:
 
