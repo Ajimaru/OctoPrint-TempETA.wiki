@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`705e6d1`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/705e6d1633cccf3b80704cd9c1253d771abb739f)
+> Generated from the Python docstrings and JSDoc comments at commit [`574992f`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/574992fd392400b2a7c6c70f95123970314f84e0)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -184,7 +184,8 @@ Called when new temperature data is available (~2Hz).
 
 **`on_printer_send_current_data(_data)`**
 
-Stub: Called when current printer data is sent (required by callback interface).
+Stub: Called when current printer data is sent (required by callback
+interface).
 
 **`on_printer_add_log(_data)`**
 
