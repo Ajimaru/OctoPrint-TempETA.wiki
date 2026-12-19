@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`574992f`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/574992fd392400b2a7c6c70f95123970314f84e0)
+> Generated from the Python docstrings and JSDoc comments at commit [`9fbdfdc`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/9fbdfdc8bacedfcdf6db5964e96d0c06fe96139c)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -28,19 +28,19 @@ Logging interface required by the plugin.
 
 **`debug(msg: str, *args: Any, **kwargs: Any) -> None`**
 
-_No docstring._
+Log a debug message.
 
 **`info(msg: str, *args: Any, **kwargs: Any) -> None`**
 
-_No docstring._
+Log an info message.
 
 **`error(msg: str, *args: Any, **kwargs: Any) -> None`**
 
-_No docstring._
+Log an error message.
 
 **`warning(msg: str, *args: Any, **kwargs: Any) -> None`**
 
-_No docstring._
+Log a warning message.
 
 </details>
 
@@ -55,31 +55,31 @@ Settings interface required by the plugin.
 
 **`get_boolean(path: Sequence[str]) -> bool`**
 
-_No docstring._
+Return the setting at ``path`` as a boolean.
 
 **`get_float(path: Sequence[str]) -> float`**
 
-_No docstring._
+Return the setting at ``path`` as a float.
 
 **`get_int(path: Sequence[str]) -> int`**
 
-_No docstring._
+Return the setting at ``path`` as an integer.
 
 **`get(path: Sequence[str]) -> Any`**
 
-_No docstring._
+Return the setting at ``path``.
 
 **`global_get(path: Sequence[str]) -> Any`**
 
-_No docstring._
+Return the global OctoPrint setting at ``path``.
 
 **`set(path: Sequence[str], value: Any) -> None`**
 
-_No docstring._
+Set the setting at ``path`` to ``value``.
 
 **`save() -> None`**
 
-_No docstring._
+Persist the settings.
 
 </details>
 
@@ -94,7 +94,7 @@ Plugin manager interface required by the plugin.
 
 **`send_plugin_message(identifier: str, payload: dict[str, Any]) -> None`**
 
-_No docstring._
+Send a plugin message with ``payload`` to the frontend.
 
 </details>
 
@@ -109,7 +109,7 @@ Printer profile manager interface required by the plugin.
 
 **`get_current_or_default() -> dict[str, Any]`**
 
-_No docstring._
+Return the current printer profile, or the default one.
 
 </details>
 
@@ -124,19 +124,19 @@ Printer interface required by the plugin.
 
 **`register_callback(callback: Any) -> None`**
 
-_No docstring._
+Register a printer callback.
 
 **`is_printing() -> bool`**
 
-_No docstring._
+Return whether the printer is printing.
 
 **`is_paused() -> bool`**
 
-_No docstring._
+Return whether the print is paused.
 
 **`get_state_id() -> str`**
 
-_No docstring._
+Return the printer's state identifier.
 
 </details>
 
@@ -484,27 +484,27 @@ The state topic; the other topics of the instance sit below it.
 
 _property_ **`statusTopic()`**
 
-_No docstring._
+Availability topic of this instance (``&lt;topic&gt;/status``).
 
 _property_ **`deviceId()`**
 
-_No docstring._
+Home Assistant device id built from node and slug.
 
 _property_ **`birthTopic()`**
 
-_No docstring._
+Home Assistant birth/status topic (``&lt;prefix&gt;/status``).
 
 _property_ **`configWildcard()`**
 
-_No docstring._
+Subscription pattern matching all discovery configs of this device.
 
 **`configTopic(component, objectId)`**
 
-_No docstring._
+Return the discovery config topic for a component and object id.
 
 **`isConfigTopic(topic)`**
 
-_No docstring._
+Return whether ``topic`` is a discovery config topic of this device.
 
 **`device(product, model, version)`**
 
@@ -537,11 +537,11 @@ The identity in use; a reconfigure takes effect with the next tick.
 
 _property_ **`enabled()`**
 
-_No docstring._
+Whether publishing is currently enabled.
 
 _property_ **`available()`**
 
-_No docstring._
+Whether the OctoPrint-MQTT publish helper is available.
 
 **`publish(topic, payload, retained=None)`**
 
@@ -608,7 +608,7 @@ Author: Ajimaru
 License: AGPLv3
 
 <details>
-<summary>Members (9)</summary>
+<summary>Members (11)</summary>
 
 **`slugify(value)`**
 
@@ -708,9 +708,23 @@ Knockout adapter the shared tab template binds to.
 
 **Returns (Object):** Computed fields and `refresh()` for the template.
 
+**`setting(key)`**
+
+Return the value of an MQTT setting by its logical key.
+
+**Parameters**
+
+- `key` (string): Logical key, mapped to a setting name by `options.keys`.
+
+**Returns (any):** The setting observable, or null if it is missing.
+
 **`refresh()`**
 
 Load the MQTT status and the instance-name placeholder from the plugin.
+
+**`done()`**
+
+Clear the refreshing flag once the status request has finished.
 
 </details>
 
@@ -777,6 +791,66 @@ type **`PluginMessage`**
 - `[cooldown_target]` (number|null)
 - `[actual]` (number|null)
 - `[target]` (number|null)
+
+</details>
+
+#### `TempETAViewModel`
+
+Documentation stub of the view model; the real methods live in `temp_eta.js`.
+
+<details>
+<summary>Members (6)</summary>
+
+**`onSettingsShown(_dialog)`**
+
+Called when the settings dialog is shown.
+
+**Parameters**
+
+- `_dialog` (any): The settings dialog.
+
+**`onSettingsHidden()`**
+
+Called when the settings dialog is hidden.
+
+**`onDataUpdaterPluginMessage(_plugin, _msg)`**
+
+Handle a plugin message pushed by the backend.
+
+**Parameters**
+
+- `_plugin` (string): Plugin identifier.
+- `_msg` (Object): Message payload.
+
+**`getHeaterLabel(_heaterId)`**
+
+Return the display label of a heater.
+
+**Parameters**
+
+- `_heaterId` (string): Heater id such as `tool0` or `bed`.
+
+**Returns (string):** Label.
+
+**`isETAVisible(_eta)`**
+
+Return whether an ETA value should be shown.
+
+**Parameters**
+
+- `_eta` (number): ETA in seconds.
+
+**Returns (boolean):** Whether to show it.
+
+**`getProgressPercent(_heater)`**
+
+Return the heat-up progress of a heater in percent.
+
+**Parameters**
+
+- `_heater` (Object): Heater state.
+
+**Returns (number):** Progress, 0 to 100.
 
 </details>
 
@@ -848,7 +922,7 @@ View model behind the navbar, sidebar, tab and settings of Temperature ETA.
 - `parameters` (Array): Injected settings, printer state, printer profiles and login state view models.
 
 <details>
-<summary>Members (116)</summary>
+<summary>Members (125)</summary>
 
 **`_gettext(msgid)`**
 
@@ -961,6 +1035,11 @@ Remove the Knockout bindings from the settings container when the dialog closes.
 
 Bind the settings template, retrying while OctoPrint is still injecting it.
 
+**`tick()`**
+
+Try to bind the settings template; schedule another attempt if not done
+yet.
+
 **`_bindElementOnce(selector, dataFlag, maxAttempts, delayMs)`**
 
 Bind an element that may appear later, once, retrying until it exists.
@@ -971,6 +1050,10 @@ Bind an element that may appear later, once, retrying until it exists.
 - `dataFlag` (string): Data attribute that marks the element as bound.
 - `[maxAttempts]` (number): Retries, default 10.
 - `[delayMs]` (number): Delay between retries, default 100 ms.
+
+**`tick()`**
+
+Bind the element once it exists; retry until the attempts are used up.
 
 **`_installSettingsDialogHooks()`**
 
@@ -997,6 +1080,22 @@ Log to the browser console when debug logging is on, rate-limited per key.
 The MQTT settings tab, shared with other plugins (temp_eta-mqtt.js).
 
 **Returns (string[]):** Heaters of the current printer profile for the MQTT tab.
+
+**`settings()`**
+
+Return the plugin settings view model.
+
+**`topics()`**
+
+List the MQTT topics the plugin publishes, for display in the settings.
+
+**`available()`**
+
+Return whether the plugin is enabled.
+
+**`fetchStatus()`**
+
+Fetch the MQTT status from the plugin's simple API.
 
 **`_getColorMode()`**
 
@@ -1040,6 +1139,17 @@ Write the configured status colours into CSS custom properties.
 **`_setupExtendedSettingsSubscriptions()`**
 
 Re-apply the status colours whenever the colour settings change.
+
+**`_i18nAttrOr(attrName, fallback)`**
+
+Return a translated string from the i18n element, or the fallback.
+
+**Parameters**
+
+- `attrName` (string): Data attribute holding the string.
+- `fallback` (string): Text used when the attribute is missing.
+
+**Returns (string):** The translated or fallback text.
 
 **`_isSoundEnabled()`**
 
@@ -1124,6 +1234,10 @@ Play a short generated beep through Web Audio, the fallback when files cannot pl
 **Parameters**
 
 - `[opts]` (Object): Options such as `force` and `volume`.
+
+**`doBeep()`**
+
+Play a short beep unless the audio context is still suspended.
 
 **`_playSoundEvent(heaterName, eventKey)`**
 
@@ -1275,6 +1389,16 @@ Format seconds into a human-readable countdown string.
 - `seconds` (number): Seconds until target (positive number)
 
 **Returns (string):** Formatted ETA like "M:SS", or "H:MM:SS" for ETAs of an hour or more (long cool-downs), or "--:--" if unknown
+
+**`pad(n)`**
+
+Pad a number below ten with a leading zero.
+
+**Parameters**
+
+- `n` (number): Number to pad.
+
+**Returns (string):** Two-digit number.
 
 **`_getTempDisplayMode()`**
 
