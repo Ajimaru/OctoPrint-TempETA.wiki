@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`9fbdfdc`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/9fbdfdc8bacedfcdf6db5964e96d0c06fe96139c)
+> Generated from the Python docstrings and JSDoc comments at commit [`f4771ec`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/f4771ec173233b5914fb2108297e767dc5601e88)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -922,7 +922,7 @@ View model behind the navbar, sidebar, tab and settings of Temperature ETA.
 - `parameters` (Array): Injected settings, printer state, printer profiles and login state view models.
 
 <details>
-<summary>Members (125)</summary>
+<summary>Members (124)</summary>
 
 **`_gettext(msgid)`**
 
@@ -1068,6 +1068,9 @@ Bind the sidebar wrapper lazily, because OctoPrint may inject it after binding.
 `_ensureSidebarBound`, at most once per short interval.
 
 **`_isFrontendDebugEnabled()`**
+
+Reads the setting directly: `_pluginSettings` logs itself, so asking it here
+would never end.
 
 **Returns (boolean):** True when the plugin's debug logging setting is on.
 
