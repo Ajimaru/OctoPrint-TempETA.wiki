@@ -6,7 +6,7 @@ The settings are under **OctoPrint Settings → Temperature ETA**, organised in 
 Heating ETA, Cool-down ETA, MQTT and Maintenance. Numeric fields are checked when you save;
 saving is blocked until invalid values are fixed.
 
-<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/f4771ec173233b5914fb2108297e767dc5601e88/assets/img/settings.png" width="640" alt="Temperature ETA settings, General tab">
+<img src="https://raw.githubusercontent.com/Ajimaru/OctoPrint-TempETA/0a6c685f495d363e60208840320f2eef23fed02c/assets/img/settings.png" width="640" alt="Temperature ETA settings, General tab">
 
 ## General
 

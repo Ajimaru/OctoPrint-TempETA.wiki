@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`f4771ec`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/f4771ec173233b5914fb2108297e767dc5601e88)
+> Generated from the Python docstrings and JSDoc comments at commit [`0a6c685`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/0a6c685f495d363e60208840320f2eef23fed02c)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -799,7 +799,7 @@ type **`PluginMessage`**
 Documentation stub of the view model; the real methods live in `temp_eta.js`.
 
 <details>
-<summary>Members (6)</summary>
+<summary>Members (5)</summary>
 
 **`onSettingsShown(_dialog)`**
 
@@ -808,10 +808,6 @@ Called when the settings dialog is shown.
 **Parameters**
 
 - `_dialog` (any): The settings dialog.
-
-**`onSettingsHidden()`**
-
-Called when the settings dialog is hidden.
 
 **`onDataUpdaterPluginMessage(_plugin, _msg)`**
 
@@ -922,7 +918,7 @@ View model behind the navbar, sidebar, tab and settings of Temperature ETA.
 - `parameters` (Array): Injected settings, printer state, printer profiles and login state view models.
 
 <details>
-<summary>Members (124)</summary>
+<summary>Members (121)</summary>
 
 **`_gettext(msgid)`**
 
@@ -949,7 +945,9 @@ Return the plugin's settings container, or null before the dialog is rendered.
 
 **`_bindSettingsIfNeeded()`**
 
-Bind the lazily injected settings template once (custom bindings).
+Bind the lazily injected settings template once (custom bindings). It stays
+bound when the dialog closes: binding again would repeat every rendered list
+inside itself.
 
 **`_getValidationMessages()`**
 
@@ -1027,10 +1025,6 @@ Validate numeric inputs live while the user types.
 
 - `rootEl` (Element): Settings container.
 
-**`_unbindSettingsIfBound()`**
-
-Remove the Knockout bindings from the settings container when the dialog closes.
-
 **`_bindSettingsWithRetry()`**
 
 Bind the settings template, retrying while OctoPrint is still injecting it.
@@ -1054,10 +1048,6 @@ Bind an element that may appear later, once, retrying until it exists.
 **`tick()`**
 
 Bind the element once it exists; retry until the attempts are used up.
-
-**`_installSettingsDialogHooks()`**
-
-Hook into the settings dialog's open and close events once.
 
 **`_ensureSidebarBound()`**
 
@@ -1629,14 +1619,10 @@ re-render and cause UI jank. Coalesce bursts into a single redraw.
 
 **`onAfterBinding()`**
 
-OctoPrint callback: set up visibility, settings hooks and graph re-rendering.
+OctoPrint callback: set up visibility, subscriptions and graph re-rendering.
 
 **`onSettingsShown()`**
 
 OctoPrint callback: bind the settings template and refresh the MQTT tab.
-
-**`onSettingsHidden()`**
-
-OctoPrint callback: unbind the settings template.
 
 </details>
