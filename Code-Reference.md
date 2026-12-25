@@ -1,7 +1,7 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`0a6c685`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/0a6c685f495d363e60208840320f2eef23fed02c)
+> Generated from the Python docstrings and JSDoc comments at commit [`f52b8c9`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/f52b8c99016b71b5a7fa0b4e1664c9887099320f)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
@@ -918,7 +918,7 @@ View model behind the navbar, sidebar, tab and settings of Temperature ETA.
 - `parameters` (Array): Injected settings, printer state, printer profiles and login state view models.
 
 <details>
-<summary>Members (121)</summary>
+<summary>Members (122)</summary>
 
 **`_gettext(msgid)`**
 
@@ -1011,15 +1011,32 @@ Validate one numeric settings input against its min and max attributes.
 
 **Returns (boolean):** True when valid.
 
-**`_validateAllSettingsNumbers()`**
+**`_checkNumberInputs()`**
 
-Validate every numeric field in the settings dialog.
+Check every numeric field of the settings page and mark the invalid ones.
 
-**Returns (boolean):** True when all are valid; saving is blocked otherwise.
+**Returns (Element[]):** The invalid fields.
+
+**`_showSettingsInput(inputEl)`**
+
+Open the settings page and tab of a field and put the cursor into it.
+
+**Parameters**
+
+- `inputEl` (Element): Input element.
+
+**`_blockInvalidSave(event)`**
+
+Keep the save button from working while a number is invalid. OctoPrint's
+`onSettingsBeforeSave` cannot do that, its result is ignored.
+
+**Parameters**
+
+- `event` (Event): Click in the settings dialog.
 
 **`_installSettingsValidationHandlers(rootEl)`**
 
-Validate numeric inputs live while the user types.
+Validate numeric inputs live while the user types and before saving.
 
 **Parameters**
 
@@ -1450,10 +1467,6 @@ a temperature difference, not an absolute temperature).
 
 **Returns (string):** `c` or `f`: the unit the heating threshold is entered in.
 
-**`onSettingsBeforeSave()`**
-
-Block settings save if any numeric fields are invalid.
-
 **`onDataUpdaterPluginMessage(plugin, data)`**
 
 Handle incoming plugin messages delivered by OctoPrint's data updater.
@@ -1623,6 +1636,6 @@ OctoPrint callback: set up visibility, subscriptions and graph re-rendering.
 
 **`onSettingsShown()`**
 
-OctoPrint callback: bind the settings template and refresh the MQTT tab.
+OctoPrint callback: bind and check the settings page, refresh the MQTT tab.
 
 </details>
