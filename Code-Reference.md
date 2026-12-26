@@ -1,12 +1,12 @@
 # Code Reference
 
 > [!NOTE]
-> Generated from the Python docstrings and JSDoc comments at commit [`f52b8c9`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/f52b8c99016b71b5a7fa0b4e1664c9887099320f)
+> Generated from the Python docstrings and JSDoc comments at commit [`a6013e6`](https://github.com/Ajimaru/OctoPrint-TempETA/commit/a6013e69abe6bdf31309e104f7264dc6b837eb35)
 > on every wiki sync. Edit the source code, not this page.
 
 **Python:** [`octoprint_temp_eta`](#octoprint_temp_eta) · [`octoprint_temp_eta.calculator`](#octoprint_temp_etacalculator) · [`octoprint_temp_eta.mqtt_publisher`](#octoprint_temp_etamqtt_publisher) · [`octoprint_temp_eta.mqttcore`](#octoprint_temp_etamqttcore)
 
-**JavaScript:** [`octoprint_temp_eta/static/js/temp_eta-mqtt.js`](#octoprint_temp_etastaticjstemp_eta-mqttjs) · [`octoprint_temp_eta/static/js/temp_eta.docs.js`](#octoprint_temp_etastaticjstemp_etadocsjs) · [`octoprint_temp_eta/static/js/temp_eta.js`](#octoprint_temp_etastaticjstemp_etajs)
+**JavaScript:** [`octoprint_temp_eta/static/js/settings_help.js`](#octoprint_temp_etastaticjssettings_helpjs) · [`octoprint_temp_eta/static/js/temp_eta-mqtt.js`](#octoprint_temp_etastaticjstemp_eta-mqttjs) · [`octoprint_temp_eta/static/js/temp_eta.docs.js`](#octoprint_temp_etastaticjstemp_etadocsjs) · [`octoprint_temp_eta/static/js/temp_eta.js`](#octoprint_temp_etastaticjstemp_etajs)
 
 ## Python
 
@@ -150,7 +150,7 @@ Implements OctoPrint Issue #469: Show estimated time remaining
 for printer heating (bed, hotend, chamber).
 
 <details>
-<summary>Methods (23)</summary>
+<summary>Methods (24)</summary>
 
 **`__init__()`**
 
@@ -224,6 +224,12 @@ Migrate stored plugin settings to the current format.
 Version 2 delegates the MQTT broker connection to the OctoPrint-MQTT
 plugin; the plugin's own broker settings (including the stored
 password) are removed from config.yaml.
+
+**`get_template_vars() -> dict[str, Any]`**
+
+Expose the plugin version to the settings header.
+
+**Returns:** Template variables; OctoPrint prefixes them with ``plugin_&lt;id&gt;_``.
 
 **`is_template_autoescaped() -> bool`**
 
@@ -596,6 +602,46 @@ OctoPrint-MQTT's last-will topic, or None when it publishes none.
 </details>
 
 ## JavaScript
+
+### `octoprint_temp_eta/static/js/settings_help.js`
+
+"?" help icons in the settings. This file and css/settings_help.css are the same in
+all of Ajimaru's plugins except for the prefix, which keeps plugins with different
+versions of it from getting in each other's way. The icons come from the help()
+macro at the top of the settings template.
+
+<details>
+<summary>Members (4)</summary>
+
+**`getBubble()`**
+
+Return the bubble that shows the help text, creating it on first use. It sits in
+the body, so neither the dialog's scroll area nor a dimmed section affects it.
+
+**Returns (HTMLElement):** The bubble.
+
+**`placeBubble(icon)`**
+
+Place the bubble above an icon, or below it without enough room above, and keep it
+inside the window.
+
+**Parameters**
+
+- `icon` (HTMLElement): The icon whose help is shown.
+
+**`hideHelp()`**
+
+Hide the bubble.
+
+**`showHelp(icon)`**
+
+Show the help text of an icon.
+
+**Parameters**
+
+- `icon` (HTMLElement): The hovered, focused or tapped icon.
+
+</details>
 
 ### `octoprint_temp_eta/static/js/temp_eta-mqtt.js`
 
